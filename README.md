@@ -9,6 +9,9 @@ It's open source and runs on your own Cloudflare account through Instagram's off
 > [!NOTE]
 > **Running FewChat costs $5 a month.** The software is free, and so is setting it up and trying it out, but real use needs Cloudflare's Workers Paid plan. See [What it costs](#what-it-costs), with a note from Jason.
 
+> [!TIP]
+> **Rather run it on your own server, without Cloudflare?** Read [selfhost/README.md](selfhost/README.md): one Docker container, set up with `bash selfhost/init.sh`. See [Self-host with Docker](#self-host-with-docker-no-cloudflare).
+
 ![FewChat's Home page: messages, reach, reply rate and top automations](assets/screenshots/home.png)
 
 <sub>Screenshots show made-up sample data. You can open the same console on your own computer with `npm run preview`.</sub>
@@ -112,6 +115,19 @@ npm run check
 ```
 
 It looks at your live setup and tells you, in plain words, what works and what to fix.
+
+## Self-host with Docker (no Cloudflare)
+
+Have a VPS with Docker? FewChat can run there instead, in one container: the same code in workerd (Cloudflare's open-source runtime), with SQLite for the database, a local send queue and the every-minute timer built in. No Cloudflare account or plan is needed.
+
+**Read [selfhost/README.md](selfhost/README.md) first.** In short:
+
+```bash
+git clone https://github.com/Rishabh11200/fewchat.git && cd fewchat
+bash selfhost/init.sh
+```
+
+`init.sh` asks a few questions, generates your passwords, builds and starts the container, and tells you the next step (an HTTPS reverse proxy, then the Meta app). Run it again after you've made the Meta app. Skip `npm run setup`, `check`, `update` and `deploy` on this route: they talk to Cloudflare.
 
 ## Your first automation
 
@@ -230,5 +246,9 @@ Issues and pull requests are welcome. When you report a problem, include what `n
 ## License and trademarks
 
 [MIT](LICENSE). Built by [@jasoncooperson](https://www.instagram.com/jasoncooperson/).
+
+### Credits
+
+FewChat is by Jason Cooperson ([jasonc00person/fewchat](https://github.com/jasonc00person/fewchat)). Docker self-hosting ([selfhost/](selfhost/README.md)) by [@Rishabh11200](https://github.com/Rishabh11200).
 
 FewChat is an independent project. It is not affiliated with, endorsed by or sponsored by Manychat, Meta, Instagram, Cloudflare, Anthropic or Skool. Their names are trademarks of their owners and are used here only to say what FewChat works with or is an alternative to.

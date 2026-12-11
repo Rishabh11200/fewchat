@@ -1,0 +1,18 @@
+services:
+  fewchat:
+    build: .
+    image: fewchat:local
+    container_name: fewchat
+    restart: unless-stopped
+    env_file: .env # INBOUND_SECRET, ADMIN_PASSWORD, META_VERIFY_TOKEN, META_APP_SECRET, optional keys
+    volumes:
+      - fewchat-data:/data # D1 database, send queue, live-inbox state
+    ports:
+      # Only on localhost: put your reverse proxy (Caddy, nginx, Traefik) in front for HTTPS. Meta requires HTTPS.
+      - "127.0.0.1:8787:8787"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  fewchat-data:

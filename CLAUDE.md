@@ -4,6 +4,8 @@ FewChat is self-hosted Instagram DM automation for your own account: comment-to-
 
 **First time here?** The user says "set this up" → follow [`SETUP.md`](SETUP.md). `npm run setup` (`scripts/setup.mjs`) does the work and continues where it stopped; `npm run check` says what works and what doesn't; `npm run update` brings a newer version live.
 
+**Self-hosting with Docker (no Cloudflare)?** Follow [`selfhost/README.md`](selfhost/README.md): `bash selfhost/init.sh` does the setup, the build and the start, and is safe to run again. On a Docker install **never run `npm run deploy`, `npm run setup`, `npm run check`, `npm run update`, `npm run dev` or `npm start`**: they talk to Cloudflare (or start a separate local copy), not the container. Update with `git pull && docker compose up -d --build`. Ask the owner before running any `docker` / `docker compose` command.
+
 **Who you're helping.** Many people running this have never used a terminal. Explain in plain words, do every step you can yourself, and hand over one thing at a time. The plain-language docs are `README.md`, `docs/HOW-IT-WORKS.md`, `docs/TROUBLESHOOTING.md` and `docs/AI.md`: keep them true when you change how something works.
 
 **One link** (`SKOOL_LINK`, any link of the owner's: a site, a shop, a Skool community) is what automations and the AI send as `{{SKOOL_LINK}}`. When the AI setter is on, it never books calls, never discounts, never promises what isn't in the script.

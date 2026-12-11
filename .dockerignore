@@ -1,0 +1,11 @@
+.git
+node_modules
+.wrangler
+dist
+data
+.env
+.env.*
+.dev.vars
+MY-SETUP.md
+.backfill
+assets/screenshots
